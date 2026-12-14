@@ -9,7 +9,7 @@ Write `~/.dsh/pstack/config.md` when asked to configure pstack. For routing only
 
 ## Routing
 
-Use DeepSeek-V4.1-Flash only. Read `~/.dsh/pstack/config.md` before delegation.
+Use DeepSeek-V4.1-Flash only. Read `~/.dsh/pstack/config.md` before delegation when it exists.
 
 - `## Route` holds a DSH `provider` and `model`. If it says `- inherit`, children use the parent session's model and effort.
 - Each `## Model routes` line holds a comma-separated list of reasoning efforts. One child runs for each entry, in order. Valid efforts are the levels the runtime reports for the route, normally `low`, `high`, and `max`.
@@ -21,6 +21,8 @@ Use DeepSeek-V4.1-Flash only. Read `~/.dsh/pstack/config.md` before delegation.
 - Run in waves up to the smaller of the configured maximum parallel children and the live subagent capacity.
 - There is no separate read-only DSH agent profile. Tell each read-only child it must not edit files, and check `git status` after it returns. Run checks that need writes in the parent.
 - If the `subagent` tool rejects a route or effort, do not retry it with a guess. Fall back to inheritance and report the rejected route. Do not write a route or effort the runtime did not expose.
+
+If `~/.dsh/pstack/config.md` is missing, call `list_subagent_models` before the first routed child and use the `deepseek-flash` route it reports with the role map in step 4. If that tool is unavailable, use the session's current provider and model when they are `deepseek-flash`. If no DeepSeek-V4.1-Flash route is available, inherit the session route and say so.
 
 ## 1. Inspect the runtime
 

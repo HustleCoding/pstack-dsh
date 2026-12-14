@@ -19,7 +19,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners from model route `arena runners` in `~/.dsh/pstack/config.md`. Use one independent child per entry, bounded by available slots. Keep each configured reasoning effort; do not deduplicate seats by model.
+3. Pick the runners from model route `arena runners` in `~/.dsh/pstack/config.md`, or the setup-pstack default map when the file is missing. Use one independent child per entry, bounded by available slots. Keep each configured reasoning effort; do not deduplicate seats by model.
 4. Assign output paths. Each candidate writes to its own location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
 
 ## Phase B: Fan out
@@ -30,7 +30,7 @@ If a candidate produces no output, proceed with N-1 and note the dropout.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, choose one entry from model route `arena cross-judge pool`, preferring the first effort that differs from the parent's. Spawn one fresh judge and tell it the task is read-only. It sees the rubric and candidates by path label, scores each criterion, and recommends a base with rationale. Run it alongside the parent's reading in Phase D. Never start judging while candidates are writing.
+After all Phase B candidates complete, choose one entry from model route `arena cross-judge pool` (or the setup-pstack default map when the config file is missing), preferring the first effort that differs from the parent's. Spawn one fresh judge and tell it the task is read-only. It sees the rubric and candidates by path label, scores each criterion, and recommends a base with rationale. Run it alongside the parent's reading in Phase D. Never start judging while candidates are writing.
 
 ## Phase D: Pick a base
 

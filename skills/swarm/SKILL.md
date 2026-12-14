@@ -22,8 +22,8 @@ Create a task plan with `todo_write`, one entry per phase, before launching anyt
 
 1. State the done predicate and the artifact or report the swarm must return.
 2. Choose the shape: partition into slices, race workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
-3. Set the worker count from the user's request or derive it from the shape. The configured `maximum parallel children` in `~/.dsh/pstack/config.md` and the live parallel-subagent limit cap simultaneous workers. Keep the fan-out no larger than the work warrants.
-4. Use model route `swarm workers`, or model route `complex work` for a difficult code slice. For a race comparing efforts, declare each arm's reasoning effort before the run.
+3. Set the worker count from the user's request or derive it from the shape. The configured `maximum parallel children` in `~/.dsh/pstack/config.md`, or the setup-pstack default of 3 when the file is missing, and the live parallel-subagent limit cap simultaneous workers. Keep the fan-out no larger than the work warrants.
+4. Use model route `swarm workers`, or model route `complex work` for a difficult code slice; if the config file is missing, take both from the setup-pstack default map. For a race comparing efforts, declare each arm's reasoning effort before the run.
 5. Give each writer its own worktree or output path. Verification briefs name exact commit SHAs. Measurement briefs also name the method, sample count, what one sample is, and order. Workers record those in their results.
 
 ## Phase B: Fan out

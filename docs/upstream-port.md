@@ -12,6 +12,7 @@ The port starts from the skills in HustleCoding's [pstack-devin](https://github.
 - Cursor Projects, agent types, `environment`, `readonly`, `run_in_background`, and `resume` have no DSH equivalents. Children are ordinary `subagent` sessions with self-contained briefs, shared workspaces, and parent-visible completion notices.
 - Session transcripts become DSH session search when the optional Session Search bundle is enabled. Without it, the skills say what history evidence is unavailable.
 - Cursor `/loop` becomes DSH goals and schedules. `schedule_create` is used only on an explicit user request for scheduled follow-up.
+- The shipped role map is the no-config default. Skills use it and detect the `deepseek-flash` route when `~/.dsh/pstack/config.md` is missing; `setup-pstack` writes a per-user override.
 - Browser or computer-use requirements are written generically. Playwright and Chrome DevTools are not assumed.
 - `make-bot-ui` is omitted because it builds a Cursor webhook routine and a Grok Bot sender. The port has no Cursor Automations equivalent.
 - The upstream `skills/poteto-mode/worker.md` is retained and the kickoff instruction references it.

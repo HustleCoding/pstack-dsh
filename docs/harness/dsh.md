@@ -54,6 +54,7 @@ This port targets **DeepSeek-V4.1-Flash**, model id `deepseek-flash`. The provid
 
 - `setup-pstack` queries `list_subagent_models` to confirm the route and its effort levels.
 - `~/.dsh/pstack/config.md` records the route and one effort list per role. `inherit` means the child inherits the parent's session route and effort.
+- When no user config exists, the skills use the shipped default map and detect the `deepseek-flash` route with `list_subagent_models`; without that route they inherit.
 - DSH authorizes child routes. Without model selection enabled for a broader set of routes, the only authorized route is the parent's current route and its supported efforts. The port falls back to inheritance when a configured route is not authorized.
 - There are no read-only profiles and no multi-vendor panel. Panel seats are independent contexts at different efforts on one model.
 

@@ -58,6 +58,6 @@ Choose **DeepSeek-V4.1-Flash** in DSH's model picker for the parent. The [config
 
 To let pstack route children to a different route than the parent session uses, enable model selection under DSH's Subagent settings and allow the routes. With model selection disabled, the only authorized child route is the parent's current one; the port then falls back to inheritance when the configured route is not available.
 
-`setup-pstack` changes the role map, fan-out, and runtime policy when requested. Missing configuration or first-time onboarding is an opportunity to offer setup, not a reason to block the original question. The bundle does not seed `~/.dsh/pstack/config.md`; without that file, children inherit the parent route and effort.
+`setup-pstack` changes the role map, fan-out, and runtime policy when requested. Missing configuration or first-time onboarding is an opportunity to offer setup, not a reason to block the original question. The bundle does not seed `~/.dsh/pstack/config.md`; when that file is missing, the skills use the shipped `large` map and detect the DeepSeek-V4.1-Flash route. If no such route is available, they inherit the parent route and effort.
 
 The port uses DeepSeek-V4.1-Flash only. If the runtime does not offer that route, setup records inheritance instead of writing another model.

@@ -13,7 +13,7 @@ This port is a DeepSeek Harness plugin. Install the `pstack-dsh` bundle from its
 
 Run **setup-pstack** to configure the DeepSeek-V4.1-Flash route, role efforts, and bounded fan-out in `~/.dsh/pstack/config.md`. Follow its [routing rules](../setup-pstack/SKILL.md#routing) even when the file is missing or still lists older models.
 
-If the configuration is missing and the question concerns setup, cost, or fan-out, offer setup once per chat. Without that file, children inherit the parent session's route and effort, and the role budgets do not apply. Answer the original question either way. If the user has already asked to configure it, proceed within that request. Do not replace an existing configuration because upstream defaults changed.
+If the configuration is missing, the skills use the setup-pstack default map and detect the DeepSeek-V4.1-Flash route, falling back to inheritance when none is available. When the question concerns setup, cost, or fan-out, offer setup once per chat. Answer the original question either way. If the user has already asked to configure it, proceed within that request. Do not replace an existing configuration because upstream defaults changed.
 
 Suggested prompt. "Use setup-pstack. Configure balanced DeepSeek-V4.1 routes and explain the efforts."
 

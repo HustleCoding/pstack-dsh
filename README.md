@@ -29,7 +29,7 @@ Open **Plugins**, choose **Add plugin**, and enter the Git spec:
 github:HustleCoding/pstack-dsh
 ```
 
-That installs a copy of the bundle into the profile. Pin a release with `github:HustleCoding/pstack-dsh#v0.1.0`, or track the branch with `#main`. From a shell where the `dsh` CLI is installed, the same install is:
+That installs a copy of the bundle into the profile. Pin a release with `github:HustleCoding/pstack-dsh#v0.1.1`, or track the branch with `#main`. From a shell where the `dsh` CLI is installed, the same install is:
 
 ```sh
 dsh plugin --profile desktop add github:HustleCoding/pstack-dsh
@@ -54,18 +54,17 @@ Do not also copy these skills into `~/.dsh/skills`. A user skill outranks the bu
 
 ## Configure
 
-1. Choose **DeepSeek-V4.1-Flash** for the parent in DSH's model picker.
-2. Run `/setup-pstack` or ask the agent to use `setup-pstack`.
+Choose **DeepSeek-V4.1-Flash** for the parent in DSH's model picker. When `~/.dsh/pstack/config.md` is missing, the skills use the shipped `large` role map and detect the DeepSeek-V4.1-Flash route with `list_subagent_models`.
 
-`setup-pstack` asks the runtime for authorized subagent routes with `list_subagent_models`, verifies that the DeepSeek-V4.1-Flash route and its effort levels are available, asks for a reasoning budget, and writes `~/.dsh/pstack/config.md`. It uses these budgets:
+Run `/setup-pstack` or ask the agent to use `setup-pstack` to write `~/.dsh/pstack/config.md` with a different budget or route. It verifies that the DeepSeek-V4.1-Flash route and its effort levels are available, asks for a reasoning budget, and writes the file. It uses these budgets:
 
 - `large - max reasoning`
 - `medium - high reasoning`
 - `small - low reasoning`
 
-The policy lowers each role one step from `large` for `medium` and two steps for `small`, on the ladder `max` > `high` > `low`. The shipped example is the `large` map.
+The policy lowers each role one step from `large` for `medium` and two steps for `small`, on the ladder `max` > `high` > `low`. The shipped default map is the `large` map.
 
-If no DeepSeek-V4.1-Flash route is authorized, `setup-pstack` writes `- inherit` under `## Route` instead of inventing a route. Children then inherit the parent session's model and effort.
+If no DeepSeek-V4.1-Flash route is authorized, the skills inherit the parent session's model and effort instead of stopping. `setup-pstack` writes `- inherit` under `## Route` when run without that route.
 
 DSH allows only the parent's current route for children unless **Plugins > Subagent > Model selection** is enabled and the route is allowed there. Keeping the parent on DeepSeek-V4.1-Flash works without that extra setting. See [`config.example.md`](config.example.md) for the full file.
 
@@ -104,7 +103,7 @@ The port uses one model family, DeepSeek-V4.1-Flash, and turns reasoning effort 
 | reflect tooling / judgment / divergent / synthesizer | low / high / max / high |
 | swarm workers | high |
 
-The exact role lines live in [`config.example.md`](config.example.md). `setup-pstack` writes the detected provider and model in `## Route` and the efforts in `## Model routes`. Every skill that delegates reads that file through the routing rules in `setup-pstack`.
+The exact role lines live in [`config.example.md`](config.example.md). `setup-pstack` writes the detected provider and model in `## Route` and the efforts in `## Model routes`. Every skill that delegates reads that file when it exists, and otherwise uses the shipped default map through the routing rules in `setup-pstack`.
 
 A panel has several independent contexts even when every seat uses the same model. The port does not claim multi-vendor independence; agreement between runs of one model does not clear a shared blind spot.
 
