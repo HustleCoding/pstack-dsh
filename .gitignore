@@ -1,0 +1,6 @@
+.DS_Store
+*.tmp
+*.tgz
+reports/
+node_modules/
+__pycache__/

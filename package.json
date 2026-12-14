@@ -1,0 +1,54 @@
+{
+  "name": "@hustlecoding/pstack-dsh",
+  "version": "0.1.0",
+  "description": "poteto's pstack engineering skills ported to DeepSeek Harness, with DeepSeek-V4.1-Flash role routing.",
+  "license": "MIT",
+  "type": "module",
+  "author": "HustleCoding",
+  "homepage": "https://github.com/HustleCoding/pstack-dsh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HustleCoding/pstack-dsh.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HustleCoding/pstack-dsh/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "pstack",
+    "poteto-mode",
+    "skills"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "skills-index.json",
+    "skills",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "config.example.md",
+    "UPSTREAM_COMMIT",
+    "README.md",
+    "NOTICE.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build:index": "node scripts/build-skills-index.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

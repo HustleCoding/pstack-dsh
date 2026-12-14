@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "pstack for DeepSeek Harness",
+    "description": "Adds 59 pstack engineering skills and playbooks to every DeepSeek Harness session, with per-role reasoning efforts for DeepSeek-V4.1-Flash. Use /poteto-mode for rigorous work and /setup-pstack to configure the route and roles. Read-only roles are instructed, not enforced."
+  }
+}

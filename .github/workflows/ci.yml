@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the skill index
+        run: node scripts/build-skills-index.mjs
+      - name: Check the generated index
+        run: git diff --exit-code -- skills-index.json
+      - name: Run the plugin tests
+        run: node --test test/*.test.mjs
+      - name: Audit the port
+        run: python3 scripts/audit.py

@@ -1,0 +1,4 @@
+- insert:
+    - id: pstack-dsh
+      name: '@hustlecoding/pstack-dsh'
+      config: {}

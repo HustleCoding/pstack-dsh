@@ -1,0 +1,34 @@
+---
+name: recall
+description: "Reconstruct your recent working context from your own DSH session history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state brief. Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work."
+---
+
+# Recall
+
+**Before you start or resume work, you rebuild the user's recent working context and hand back a tight capsule of where things stand now and what to do next.**
+
+Keep it tight and on-topic. Read only what the in-scope tasks need, then stop. For heavy reading, use model route `swarm workers` under the [DeepSeek-V4.1 routing rules](../setup-pstack/SKILL.md#routing). The main task keeps only their findings and the final brief.
+
+Your context lives in two records. DSH session history holds what you did and decided. The shared record holds everything that happened around the same code under other names: user reports, fixes that shipped and got reverted, and errors still firing in production. The **why** skill searches that second record across source control and available connectors. A feature with a long bug tail keeps most of its story there, so do not reconstruct it from session history alone.
+
+DSH sessions are scoped to their workspace. When the session exposes DSH's optional session search tools, use `session_search` to find candidate sessions and `session_event_search`, `session_event_read`, and `session_trace` to read them. Without those tools, use a transcript the user supplies or the active conversation, and say plainly that the history could not be searched. Never scan unrelated workspaces or guess at what another session said.
+
+1. Classify, then route. One specific prior chat to resume is the `session-pickup` playbook, not this. Turning habits into a durable skill is `automate-me`. A human-readable summary of your work is a different task. Recall loads working context across recent chats before you act. If the user already gave you a full state capsule (paths, branch, the change), use it and skip the mining.
+2. Lock the scope before searching. Pin the window ("recent" defaults to the last 7 days), the topic if named, and the workspace (default the active one). State the scope. Never quietly turn "all" into "recent N".
+3. Search session history. Narrow by workspace, time, and topic before reading content. Use `session_search` for the topic, then `session_event_search` inside an authorized session. For a small result set, read directly. For a large result set, give disjoint slices to read-only workers and ask for the same schema per session: topic, user goal, decisions, open threads, struggles and corrections, and artifacts such as PRs, tickets, and branches. Cite the session id. Keep raw history out of the parent context.
+4. Sweep the shared record whenever the topic names a feature, file, subsystem, area, or bug. This is the default, not a judgment call, and "my work on X" does not exempt it. A named target carries history you never see in your own transcripts, and that history is the point of the sweep. Hand it to the **why** skill's source investigators, but steer their question from "why was this built this way" to "what's the current state, what's been tried and didn't hold, and what are users still reporting". Reuse its per-source playbooks so you don't reinvent each query vocabulary, run the investigators in parallel with the chat-history mining, and inherit its posture: one investigator per source, null results are findings, skip an unavailable MCP and say so. Fold what comes back into the brief. Skip this step only for pure activity recall with no named target ("what did I do this week"), where your own history and live state are the entire answer.
+5. Verify against live state. A prior task or stale ticket is history, not current truth, so check surfaced PRs, branches, and tickets with `git`, `gh`, or the relevant connector. When the answer hinges on what an agent actually did, read the full in-scope session transcript or its summary file.
+6. Write the brief to the contract below. Group by thread. Stay on the named topic.
+
+## Output contract
+
+Lead with the capsule, then the thread status, then the problems, then the next move. Deeper detail goes below or gets cut.
+
+- **Capsule.** At most 5 bullets. What this work is and where it stands overall.
+- **Threads.** One line each, prefixed with exactly one status tag: `[merged #N]`, `[open PR #N]`, `[in flight <branch>]`, `[verified, uncommitted]`, `[reverted #N]`, or `[planned, not started]`. A thread with no tag is not done yet, so tag it.
+- **Problems.** At most 5, the recurring ones. Include the symptoms users keep reporting and any fix that shipped and was reverted, so the next attempt starts where the last one failed.
+- **Next move.** The single most useful next action, concrete.
+
+An adjacent feature or ticket stays out unless it blocks this one. When the capsule and thread lines outgrow a screen, cut detail before you cut threads. Write the brief through the **unslop** skill, cite history findings by session id and shared-record findings by their source, and sanitize private context before any public output.
+
+**Reply:** the brief, to the contract above.

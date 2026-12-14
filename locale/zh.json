@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek Harness 版 pstack",
+    "description": "为每个 DeepSeek Harness 会话加入 59 个 pstack 工程技能与 playbook，并按角色设置 DeepSeek-V4.1-Flash 的推理强度。用 /poteto-mode 开始严谨工作，用 /setup-pstack 配置路由与角色。只读角色通过指令约束，DSH 没有独立的只读子代理设置。"
+  }
+}
