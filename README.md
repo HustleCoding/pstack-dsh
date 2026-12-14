@@ -21,6 +21,24 @@ The upstream `make-bot-ui` skill is omitted because it builds a Cursor webhook b
 
 ## Install
 
+### From DSH
+
+Open **Plugins**, choose **Add plugin**, and enter the Git spec:
+
+```text
+github:HustleCoding/pstack-dsh
+```
+
+That installs a copy of the bundle into the profile. Pin a release with `github:HustleCoding/pstack-dsh#v0.1.0`, or track the branch with `#main`. From a shell where the `dsh` CLI is installed, the same install is:
+
+```sh
+dsh plugin --profile desktop add github:HustleCoding/pstack-dsh
+```
+
+Use `--profile web` for the Web profile. Enable the **pstack for DeepSeek Harness** row if it is not already on, then start a new session so the skill catalog refreshes.
+
+### From a checkout
+
 ```sh
 git clone https://github.com/HustleCoding/pstack-dsh.git
 ```
